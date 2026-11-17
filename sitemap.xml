@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://emadroshandel.github.io/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,6 +15,21 @@
   <url>
     <loc>https://emadroshandel.github.io/nfc-spiral-antenna-generator/web/</loc>
     <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://emadroshandel.github.io/Hybrid_Energy_System/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://emadroshandel.github.io/Street_Lighting/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://emadroshandel.github.io/mechanical-counter-designer/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

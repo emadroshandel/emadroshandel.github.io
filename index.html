@@ -1,377 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{--bg:#07091a;--bg2:#0d1128;--accent:#378ADD;--accent2:#1D9E75;--muted:#7a9cc0;--border:rgba(55,138,221,0.18);}
-html,body{width:100%;background:var(--bg);font-family:'Inter',sans-serif;overflow-x:hidden;}
-
-#hero{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
-canvas#bg{position:absolute;inset:0;width:100%;height:100%;}
-.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:3rem 1.5rem 2rem;}
-.avatar-wrap{position:relative;margin-bottom:1.8rem;}
-.avatar-ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent;background:linear-gradient(135deg,#378ADD,#1D9E75) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude;animation:spin 8s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
-.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--bg2);display:block;}
-.avatar-fallback{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#185FA5,#0F6E56);display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:700;color:#fff;}
-.status-dot{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--accent2);background:rgba(29,158,117,0.12);border:1px solid rgba(29,158,117,0.3);padding:4px 12px;border-radius:20px;margin-bottom:1.2rem;}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);animation:pulse 2s ease-in-out infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
-h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;color:#fff;letter-spacing:-0.03em;line-height:1.1;margin-bottom:0.5rem;}
-h1 span{background:linear-gradient(90deg,#378ADD,#1D9E75);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.subtitle{font-size:clamp(0.85rem,1.8vw,1rem);color:var(--muted);font-weight:300;margin-bottom:0.3rem;}
-.org{font-size:0.82rem;color:rgba(120,160,200,0.7);margin-bottom:1.4rem;}
-.typewriter-wrap{font-size:0.9rem;color:var(--accent);min-height:1.4em;margin-bottom:1.6rem;}
-#tw-cursor{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:text-bottom;margin-left:2px;animation:blink 1s step-end infinite;}
-@keyframes blink{50%{opacity:0;}}
-.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:1.8rem;}
-.stat{background:rgba(55,138,221,0.08);border:1px solid var(--border);border-radius:12px;padding:8px 16px;text-align:center;}
-.stat-n{font-size:1.3rem;font-weight:700;color:#fff;}
-.stat-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;}
-.tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:2rem;}
-.tag{font-size:11px;padding:4px 11px;border-radius:20px;color:var(--muted);border:1px solid rgba(100,150,200,0.2);background:rgba(55,138,221,0.05);}
-.nav-btns{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:1.4rem;}
-.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:9px 20px;border-radius:22px;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;}
-.btn-p{background:var(--accent);color:#fff;}
-.btn-p:hover{background:#185FA5;transform:translateY(-1px);}
-.btn-g{background:transparent;color:var(--muted);border:1px solid var(--border);}
-.btn-g:hover{border-color:var(--accent);color:#64b8ff;transform:translateY(-1px);}
-.socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-.soc{width:34px;height:34px;border-radius:50%;background:rgba(55,138,221,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all 0.2s;}
-.soc:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
-.soc svg{width:15px;height:15px;fill:currentColor;}
-#timeline{background:var(--bg2);padding:2.5rem 1.5rem;border-top:1px solid var(--border);}
-.tl-title,.sec-title{text-align:center;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--muted);margin-bottom:1.6rem;}
-.tl-items{display:flex;flex-wrap:wrap;justify-content:center;}
-.tl-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 1.2rem;position:relative;}
-.tl-item:not(:last-child)::after{content:'';position:absolute;right:0;top:18px;width:1px;height:30px;background:var(--border);}
-.tl-yr{font-size:11px;color:var(--accent);font-weight:600;margin-bottom:3px;}
-.tl-txt{font-size:11px;color:var(--muted);max-width:110px;line-height:1.4;}
-#awards{padding:2rem 1.5rem;background:var(--bg);}
-.award-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
-.award{background:rgba(29,158,117,0.07);border:1px solid rgba(29,158,117,0.2);border-radius:10px;padding:8px 14px;font-size:11px;color:rgba(160,210,190,0.85);max-width:220px;text-align:center;line-height:1.4;}
-.award strong{display:block;color:#7fe8c0;font-size:10px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;}
-#scholar{background:var(--bg2);padding:2.5rem 1.5rem;border-top:1px solid var(--border);}
-.scholar-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:2rem;}
-.scholar-card{background:rgba(55,138,221,0.07);border:1px solid var(--border);border-radius:14px;padding:1.2rem 2rem;text-align:center;min-width:140px;}
-.scholar-n{font-size:2rem;font-weight:700;color:#fff;line-height:1;}
-.scholar-sub{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;}
-.scholar-since{font-size:11px;color:var(--accent);margin-top:2px;}
-.chart-wrap{max-width:600px;margin:0 auto;}
-.chart-bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:0 4px;}
-.bar-col{display:flex;flex-direction:column;align-items:center;flex:1;gap:4px;}
-.bar{width:100%;border-radius:3px 3px 0 0;background:var(--accent);opacity:0.7;transition:opacity 0.2s;min-height:2px;}
-.bar:hover{opacity:1;}
-.bar-val{font-size:9px;color:var(--accent);text-align:center;min-height:12px;}
-.bar-yr{font-size:9px;color:var(--muted);text-align:center;}
-.chart-title{text-align:center;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:1rem;}
-.scholar-link{display:block;text-align:center;margin-top:1.2rem;font-size:11px;color:var(--accent);text-decoration:none;opacity:0.7;}
-.scholar-link:hover{opacity:1;}
-
-/* ── AI ASSISTANT ── */
-#ai-section{background:var(--bg);padding:2.5rem 1.5rem;border-top:1px solid var(--border);}
-.ai-wrap{max-width:680px;margin:0 auto;}
-.ai-header{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem;justify-content:center;}
-.ai-icon{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#378ADD,#1D9E75);display:flex;align-items:center;justify-content:center;}
-.ai-icon svg{width:16px;height:16px;fill:#fff;}
-.ai-label{font-size:13px;font-weight:500;color:#e8f0fe;}
-.ai-sublabel{font-size:11px;color:var(--muted);}
-.chat-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.2rem;min-height:220px;max-height:380px;overflow-y:auto;margin-bottom:1rem;display:flex;flex-direction:column;gap:12px;}
-.msg{display:flex;gap:8px;align-items:flex-start;}
-.msg-avatar{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;}
-.msg.user .msg-avatar{background:rgba(55,138,221,0.2);color:var(--accent);}
-.msg.ai .msg-avatar{background:linear-gradient(135deg,#378ADD,#1D9E75);color:#fff;}
-.msg-text{font-size:12.5px;line-height:1.65;color:#c8d8ee;padding-top:3px;}
-.msg.user .msg-text{color:var(--muted);}
-.typing{display:flex;gap:4px;align-items:center;padding-top:6px;}
-.typing span{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:0.5;animation:typingdot 1.2s ease-in-out infinite;}
-.typing span:nth-child(2){animation-delay:0.2s;}
-.typing span:nth-child(3){animation-delay:0.4s;}
-@keyframes typingdot{0%,80%,100%{opacity:0.3;transform:scale(0.8);}40%{opacity:1;transform:scale(1.1);}}
-.chat-input-row{display:flex;gap:8px;}
-#ai-input{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:22px;padding:10px 16px;font-size:12.5px;color:#e8f0fe;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;}
-#ai-input:focus{border-color:var(--accent);}
-#ai-input::placeholder{color:rgba(120,160,200,0.5);}
-#ai-send{width:38px;height:38px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
-#ai-send:hover{background:#185FA5;transform:scale(1.05);}
-#ai-send svg{width:14px;height:14px;fill:#fff;}
-.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;}
-.sug{font-size:11px;padding:5px 12px;border-radius:14px;border:1px solid var(--border);color:var(--muted);background:rgba(55,138,221,0.05);cursor:pointer;transition:all 0.2s;}
-.sug:hover{border-color:var(--accent);color:#64b8ff;}
-
-.scroll-hint{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.4;}
-.scroll-hint span{font-size:10px;color:var(--muted);letter-spacing:0.1em;}
-.scroll-arrow{width:20px;height:20px;border-right:1px solid var(--muted);border-bottom:1px solid var(--muted);transform:rotate(45deg);animation:bounce 1.5s ease-in-out infinite;}
-@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0);}50%{transform:rotate(45deg) translateY(4px);}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emad Roshandel, Ph.D. — Electrical engineer: power electronics, electric machines and open-source engineering apps</title>
+<meta name="description" content="Emad Roshandel is an electrical engineer (Ph.D.) working on power electronics, electric machines, motor drives and medical devices. Publications, citation metrics, awards, and free browser-based engineering apps for earthing, hybrid energy sizing, street lighting, mechanical counters and NFC antennas.">
+<meta name="author" content="Emad Roshandel">
+<meta name="theme-color" content="#07091a">
+<link rel="canonical" href="https://emadroshandel.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Emad Roshandel, Ph.D. — Electrical engineer">
+<meta property="og:description" content="Power electronics, electric machines, motor drives and medical devices. Research profile and free open-source engineering apps.">
+<meta property="og:url" content="https://emadroshandel.github.io/">
+<meta property="og:image" content="https://emadroshandel.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/vendor/three.module.min.js",
+    "d3": "./assets/vendor/d3-subset.min.js"
+  }
+}
+</script>
+<script type="module" src="assets/js/main.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Emad Roshandel",
+  "honorificSuffix": "Ph.D.",
+  "jobTitle": "R&D Lead",
+  "worksFor": { "@type": "Organization", "name": "Infusion Innovations Pty Ltd" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Flinders University" },
+    { "@type": "CollegeOrUniversity", "name": "Isfahan University of Technology" },
+    { "@type": "CollegeOrUniversity", "name": "Shiraz University" }
+  ],
+  "url": "https://emadroshandel.github.io/",
+  "image": "https://emadroshandel.github.io/assets/img/profile-320.jpg",
+  "knowsAbout": ["Power electronics", "Electric machines", "Motor drives", "Finite element analysis", "Antenna design", "Medical devices"],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=d1Wqu9wAAAAJ",
+    "https://www.linkedin.com/in/emad-roshandel-76875a187/",
+    "https://www.researchgate.net/profile/Emad-Roshandel",
+    "https://github.com/emadroshandel"
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<section id="hero">
-  <canvas id="bg"></canvas>
-  <div class="hero-inner">
-    <div class="status-dot"><span class="dot"></span>Available for collaboration</div>
-    <div class="avatar-wrap">
-      <div class="avatar-ring"></div>
-      <img class="avatar" src="https://raw.githubusercontent.com/emadroshandel/emadroshandel.github.io/main/profile.JPG" alt="Emad Roshandel" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="avatar-fallback" style="display:none;">ER</div>
-    </div>
-    <h1>Emad <span>Roshandel</span></h1>
-    <p class="subtitle">Ph.D. in Electrical Engineering</p>
-    <p class="org">R&D Lead · Infusion Innovations Pty Ltd</p>
-    <div class="typewriter-wrap"><span id="tw"></span><span id="tw-cursor"></span></div>
-    <div class="stats">
-      <div class="stat"><div class="stat-n">55+</div><div class="stat-l">Publications</div></div>
-      <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Years Exp.</div></div>
-      <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Awards</div></div>
-      <div class="stat"><div class="stat-n">2</div><div class="stat-l">Countries</div></div>
-    </div>
-    <div class="tags">
-      <span class="tag">Power Electronics</span><span class="tag">Switching Power Supplies</span>
-      <span class="tag">Electric Machines</span><span class="tag">Motor Drives</span>
-      <span class="tag">Finite Element Analysis</span><span class="tag">Radio Frequency Design</span>
-      <span class="tag">Antenna Design</span><span class="tag">Medical Devices</span>
-    </div>
-    <div class="nav-btns">
-      <a class="btn btn-p" href="https://sites.google.com/site/emadroshandel/home">Home</a>
-      <a class="btn btn-g" href="https://sites.google.com/site/emadroshandel/publications">Publications</a>
-      <a class="btn btn-g" href="https://sites.google.com/site/emadroshandel/projects">Projects</a>
-      <a class="btn btn-g" href="https://sites.google.com/site/emadroshandel/education">Education</a>
-      <a class="btn btn-g" href="https://sites.google.com/site/emadroshandel/honors-awards">Awards</a>
-    </div>
-    <div class="socials">
-      <a class="soc" href="https://www.linkedin.com/in/emad-roshandel-76875a187/" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-      <a class="soc" href="https://scholar.google.com/citations?user=d1Wqu9wAAAAJ" title="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 110-14 7 7 0 010 14zm0-24L0 9.5l4.838.95v5.55c0 .468 1.032.85 2.3.85.617 0 1.174-.08 1.584-.21L12 24l3.278-7.36c.41.13.967.21 1.584.21 1.268 0 2.3-.382 2.3-.85v-5.55L24 9.5 12 0z"/></svg></a>
-      <a class="soc" href="https://www.researchgate.net/profile/Emad-Roshandel" title="ResearchGate"><svg viewBox="0 0 24 24"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a12.193 12.193 0 00-.32 2.973v1.234c-.52-.08-1.063-.12-1.627-.12-2.61 0-4.675.747-6.2 2.24-1.524 1.494-2.286 3.485-2.286 5.975 0 2.518.742 4.516 2.225 5.995 1.484 1.478 3.531 2.218 6.142 2.218 1.306 0 2.518-.197 3.635-.593V24h3.332V5.86h-3.332v.594c-.44-.24-.938-.358-1.493-.358-1.086 0-1.935.39-2.547 1.168-.612.778-.918 1.87-.918 3.274 0 1.39.303 2.483.91 3.277.605.794 1.455 1.19 2.549 1.19.57 0 1.07-.118 1.499-.353v6.27c-.91.302-1.872.453-2.884.453-1.785 0-3.168-.52-4.15-1.558-.982-1.038-1.473-2.5-1.473-4.384 0-1.878.503-3.344 1.508-4.396 1.005-1.052 2.404-1.578 4.196-1.578.576 0 1.132.056 1.668.168V5.86c-.538-.072-1.08-.108-1.626-.108-3.21 0-5.762.9-7.655 2.7C1.45 10.252.5 12.684.5 15.747c0 3.063.944 5.49 2.834 7.28C5.224 24.817 7.79 25.712 11 25.712c1.09 0 2.115-.104 3.076-.313v-3.014c-.973.286-1.985.43-3.036.43-2.213 0-3.937-.62-5.172-1.858C4.633 19.717 4 18.026 4 15.893c0-2.133.633-3.82 1.9-5.062 1.267-1.243 3.01-1.864 5.228-1.864.546 0 1.065.046 1.557.137v-.93c0-1.118.163-1.97.489-2.553.326-.584.85-.876 1.573-.876.406 0 .754.1 1.044.3V0h3.795z"/></svg></a>
-      <a class="soc" href="https://github.com/emadroshandel" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-      <a class="soc" href="https://www.adelaide.edu.au/directory/emad.roshandel" title="University of Adelaide"><svg viewBox="0 0 24 24"><path d="M12 2L2 7v2h20V7L12 2zm-7 5l7-3.5L19 7H5zm-3 2h20v2H2V9zm2 3h2v7H4v-7zm4 0h2v7H8v-7zm4 0h2v7h-2v-7zm4 0h2v7h-2v-7zM2 20h20v2H2v-2z"/></svg></a>
-    </div>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ER</span><span>Emad Roshandel</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#assistant">Ask AI</a></li>
+      </ul>
+    </nav>
   </div>
-  <div class="scroll-hint"><span>Scroll</span><div class="scroll-arrow"></div></div>
-</section>
+</header>
 
-<section id="timeline">
-  <div class="tl-title">Career journey</div>
-  <div class="tl-items">
-    <div class="tl-item"><div class="tl-yr">2009–13</div><div class="tl-txt">B.Sc. Hons.<br>Shiraz University</div></div>
-    <div class="tl-item"><div class="tl-yr">2013–16</div><div class="tl-txt">M.Sc. Hons.<br>Isfahan Univ. of Tech.</div></div>
-    <div class="tl-item"><div class="tl-yr">2016–20</div><div class="tl-txt">R&D Director<br>Eram Sanat, Iran</div></div>
-    <div class="tl-item"><div class="tl-yr">2020–23</div><div class="tl-txt">Ph.D.<br>Flinders University</div></div>
-    <div class="tl-item"><div class="tl-yr">2023–</div><div class="tl-txt">R&D Lead<br>Infusion Innovations</div></div>
-  </div>
-</section>
+<main id="main" tabindex="-1">
 
-<section id="awards">
-  <div class="sec-title">Honours &amp; Awards</div>
-  <div class="award-grid">
-    <div class="award"><strong>2026</strong>Star Reviewer for 2025 — IEEE Transactions on Energy Conversion</div>
-    <div class="award"><strong>2024</strong>Early Career Alumni Award — Flinders University</div>
-    <div class="award"><strong>2022</strong>Best Paper Award — AUPEC 2022</div>
-    <div class="award"><strong>2022</strong>Chris Marlin PG Student Publication Prize</div>
-    <div class="award"><strong>2022</strong>Top-Up Scholarship — Flinders University</div>
-    <div class="award"><strong>2021</strong>Innovation Connections Grant — MyModular Pty Ltd</div>
-    <div class="award"><strong>2020</strong>ARC Discovery Grant Scholarship</div>
-    <div class="award"><strong>2009 &amp; 2013</strong>Top 1% — Iran National Entrance Exam (BSc &amp; MSc)</div>
-  </div>
-</section>
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-id">
+        <picture>
+          <source type="image/webp" srcset="assets/img/profile-160.webp 160w, assets/img/profile-320.webp 320w" sizes="84px">
+          <img class="avatar" src="assets/img/profile-320.jpg" width="84" height="84" alt="Portrait of Emad Roshandel">
+        </picture>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Available for collaboration</p>
+      </div>
+      <h1 id="hero-title">Emad <span class="grad">Roshandel</span></h1>
+      <p class="hero-role">Ph.D. in Electrical Engineering <span class="hero-org">R&amp;D Lead · Infusion Innovations Pty Ltd</span></p>
+      <p class="typewriter" aria-hidden="true"><span id="tw">Power Electronics Engineer</span><span class="tw-cursor"></span></p>
+      <p class="sr-only">Power electronics engineer, electric machine designer and medical device innovator.</p>
 
-<section id="scholar">
-  <div class="sec-title">Google Scholar — Citation metrics</div>
-  <div class="scholar-grid">
-    <div class="scholar-card"><div class="scholar-n" id="sc-cit">—</div><div class="scholar-sub">Citations</div><div class="scholar-since" id="sc-cit2"></div></div>
-    <div class="scholar-card"><div class="scholar-n" id="sc-h">—</div><div class="scholar-sub">h-index</div><div class="scholar-since" id="sc-h2"></div></div>
-    <div class="scholar-card"><div class="scholar-n" id="sc-i">—</div><div class="scholar-sub">i10-index</div><div class="scholar-since" id="sc-i2"></div></div>
-  </div>
-  <div class="chart-wrap">
-    <div class="chart-title">Citations per year</div>
-    <div class="chart-bars" id="sc-chart"></div>
-  </div>
-  <a class="scholar-link" href="https://scholar.google.com/citations?user=d1Wqu9wAAAAJ" target="_blank">View full profile on Google Scholar ↗</a>
-</section>
+      <dl class="stats">
+        <div class="stat"><dt>Publications</dt><dd>55+</dd></div>
+        <div class="stat"><dt>Years exp.</dt><dd>15+</dd></div>
+        <div class="stat"><dt>Awards</dt><dd>10+</dd></div>
+        <div class="stat"><dt>Countries</dt><dd>2</dd></div>
+      </dl>
 
-<!-- AI RESEARCH ASSISTANT -->
-<section id="ai-section">
-  <div class="sec-title">AI Research Assistant</div>
-  <div class="ai-wrap">
-    <div class="ai-header">
-      <div class="ai-icon"><svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 010 2h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 010-2h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2zm0 7a5 5 0 00-5 5v3h10v-3a5 5 0 00-5-5zm-2 6a1 1 0 110-2 1 1 0 010 2zm4 0a1 1 0 110-2 1 1 0 010 2z"/></svg></div>
-      <div><div class="ai-label">Ask about Emad's research</div><div class="ai-sublabel">Powered by Claude AI · Ask anything about publications, projects, or expertise</div></div>
+      <ul class="tags" aria-label="Areas of expertise">
+        <li class="tag">Power Electronics</li><li class="tag">Switching Power Supplies</li>
+        <li class="tag">Electric Machines</li><li class="tag">Motor Drives</li>
+        <li class="tag">Finite Element Analysis</li><li class="tag">Radio Frequency Design</li>
+        <li class="tag">Antenna Design</li><li class="tag">Medical Devices</li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#software">Explore my apps</a>
+        <a class="btn btn-ghost" href="https://sites.google.com/site/emadroshandel/publications">Publications</a>
+        <a class="btn btn-ghost" href="https://sites.google.com/site/emadroshandel/projects">Projects</a>
+        <a class="btn btn-ghost" href="https://sites.google.com/site/emadroshandel/education">Education</a>
+      </div>
+
+      <ul class="socials" aria-label="Profiles">
+        <li><a class="social" href="https://www.linkedin.com/in/emad-roshandel-76875a187/" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+        <li><a class="social" href="https://scholar.google.com/citations?user=d1Wqu9wAAAAJ" aria-label="Google Scholar"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 24a7 7 0 110-14 7 7 0 010 14zm0-24L0 9.5l4.838.95v5.55c0 .468 1.032.85 2.3.85.617 0 1.174-.08 1.584-.21L12 24l3.278-7.36c.41.13.967.21 1.584.21 1.268 0 2.3-.382 2.3-.85v-5.55L24 9.5 12 0z"/></svg></a></li>
+        <li><a class="social" href="https://www.researchgate.net/profile/Emad-Roshandel" aria-label="ResearchGate"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a12.193 12.193 0 00-.32 2.973v1.234c-.52-.08-1.063-.12-1.627-.12-2.61 0-4.675.747-6.2 2.24-1.524 1.494-2.286 3.485-2.286 5.975 0 2.518.742 4.516 2.225 5.995 1.484 1.478 3.531 2.218 6.142 2.218 1.306 0 2.518-.197 3.635-.593V24h3.332V5.86h-3.332v.594c-.44-.24-.938-.358-1.493-.358-1.086 0-1.935.39-2.547 1.168-.612.778-.918 1.87-.918 3.274 0 1.39.303 2.483.91 3.277.605.794 1.455 1.19 2.549 1.19.57 0 1.07-.118 1.499-.353v6.27c-.91.302-1.872.453-2.884.453-1.785 0-3.168-.52-4.15-1.558-.982-1.038-1.473-2.5-1.473-4.384 0-1.878.503-3.344 1.508-4.396 1.005-1.052 2.404-1.578 4.196-1.578.576 0 1.132.056 1.668.168V5.86c-.538-.072-1.08-.108-1.626-.108-3.21 0-5.762.9-7.655 2.7C1.45 10.252.5 12.684.5 15.747c0 3.063.944 5.49 2.834 7.28C5.224 24.817 7.79 25.712 11 25.712c1.09 0 2.115-.104 3.076-.313v-3.014c-.973.286-1.985.43-3.036.43-2.213 0-3.937-.62-5.172-1.858C4.633 19.717 4 18.026 4 15.893c0-2.133.633-3.82 1.9-5.062 1.267-1.243 3.01-1.864 5.228-1.864.546 0 1.065.046 1.557.137v-.93c0-1.118.163-1.97.489-2.553.326-.584.85-.876 1.573-.876.406 0 .754.1 1.044.3V0h3.795z"/></svg></a></li>
+        <li><a class="social" href="https://github.com/emadroshandel" aria-label="GitHub"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+        <li><a class="social" href="https://www.adelaide.edu.au/directory/emad.roshandel" aria-label="University of Adelaide staff directory"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2L2 7v2h20V7L12 2zm-7 5l7-3.5L19 7H5zm-3 2h20v2H2V9zm2 3h2v7H4v-7zm4 0h2v7H8v-7zm4 0h2v7h-2v-7zm4 0h2v7h-2v-7zM2 20h20v2H2v-2z"/></svg></a></li>
+      </ul>
     </div>
-    <div class="suggestions">
-      <span class="sug" onclick="askSuggestion(this)">What are your most cited papers?</span>
-      <span class="sug" onclick="askSuggestion(this)">Tell me about your motor drive research</span>
-      <span class="sug" onclick="askSuggestion(this)">What FEA tools do you use?</span>
-      <span class="sug" onclick="askSuggestion(this)">What is your current research focus?</span>
-      <span class="sug" onclick="askSuggestion(this)">Do you collaborate with industry?</span>
-    </div>
-    <div class="chat-box" id="chat-box">
-      <div class="msg ai">
-        <div class="msg-avatar">E</div>
-        <div class="msg-text">Hi! I'm an AI assistant with knowledge of Emad's research profile. Ask me anything about his publications, expertise in power electronics, electric machines, medical devices, or his career journey. How can I help you?</div>
+
+    <div class="stage" id="stage">
+      <canvas id="hero-canvas" role="img" aria-label="Animated 3D model of a three-phase, four-pole permanent-magnet motor. The stator coils light up phase by phase and the rotor follows the rotating magnetic field."></canvas>
+      <div class="stage-caption">
+        <span class="legend" aria-hidden="true">
+          <span><i style="background:#5aa9f0"></i>Phase A</span>
+          <span><i style="background:#35c79a"></i>B</span>
+          <span><i style="background:#edb04f"></i>C</span>
+        </span>
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><span>Pause motion</span>
+        </button>
       </div>
     </div>
-    <div class="chat-input-row">
-      <input id="ai-input" type="text" placeholder="Ask about research, publications, expertise..." maxlength="300"/>
-      <button id="ai-send" onclick="sendMsg()" aria-label="Send">
-        <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
-      </button>
+  </div>
+</section>
+
+<section class="section alt" id="software" aria-labelledby="software-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">01 · Software</p>
+      <h2 id="software-title">Engineering apps you can run in your browser</h2>
+      <p class="lede">Free, open-source design tools I have published. Each one runs online with nothing to install, shows the calculation behind every result, and can also be run offline as a desktop app.</p>
+    </div>
+
+    <ul class="app-grid">
+      <li class="app-card">
+        <img class="app-shot" src="assets/img/apps/earthing-system.webp" width="800" height="500" loading="lazy" decoding="async" alt="Earthing System app showing a substation earth-grid design with touch and step voltage results">
+        <div class="app-body">
+          <p class="app-kicker">Power systems</p>
+          <h3>Earthing System</h3>
+          <p>Earthing and lightning-protection design for homes, buildings, substations and power plants, from the soil survey to construction drawings, with the reason behind every pass or fail.</p>
+          <ul class="chips" aria-label="Standards"><li class="chip">IEEE 80</li><li class="chip">IEC 60364</li><li class="chip">IEC 62305</li><li class="chip">IEC 60909</li></ul>
+          <div class="app-foot">
+            <a class="btn btn-primary btn-sm" href="https://emadroshandel.github.io/Earthing_System/">Open app<span class="sr-only">: Earthing System</span></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/emadroshandel/Earthing_System">Source<span class="sr-only"> code of Earthing System</span></a>
+            <span class="app-licence">GPL-3.0</span>
+          </div>
+        </div>
+      </li>
+      <li class="app-card">
+        <img class="app-shot" src="assets/img/apps/hybrid-energy-system.webp" width="800" height="500" loading="lazy" decoding="async" alt="Hybrid Energy System app showing a Pareto front of cost against renewable fraction">
+        <div class="app-body">
+          <p class="app-kicker">Renewable energy</p>
+          <h3>Hybrid Energy System</h3>
+          <p>Sizes PV, wind, battery, EV charging, generator and grid capacity for a location and load profile, then works the chosen design up into an electrical specification with single-line diagrams.</p>
+          <ul class="chips" aria-label="Highlights"><li class="chip">Pareto optimisation</li><li class="chip">Single-line diagrams</li><li class="chip">EV / V2G</li></ul>
+          <div class="app-foot">
+            <a class="btn btn-primary btn-sm" href="https://emadroshandel.github.io/Hybrid_Energy_System/">Open app<span class="sr-only">: Hybrid Energy System</span></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/emadroshandel/Hybrid_Energy_System">Source<span class="sr-only"> code of Hybrid Energy System</span></a>
+            <span class="app-licence">GPL-3.0</span>
+          </div>
+        </div>
+      </li>
+      <li class="app-card">
+        <img class="app-shot" src="assets/img/apps/street-lighting.webp" width="800" height="500" loading="lazy" decoding="async" alt="Street Lighting app showing a 3D night view of a lit road from the driver's eye">
+        <div class="app-body">
+          <p class="app-kicker">Lighting</p>
+          <h3>Street Lighting</h3>
+          <p>Road lighting design from the luminaire's photometric file to pole height and spacing along a real route, with contours, cabling, drawings and a 3D night view.</p>
+          <ul class="chips" aria-label="Standards"><li class="chip">EN 13201</li><li class="chip">CIE 140</li><li class="chip">RP-8-00</li></ul>
+          <div class="app-foot">
+            <a class="btn btn-primary btn-sm" href="https://emadroshandel.github.io/Street_Lighting/">Open app<span class="sr-only">: Street Lighting</span></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/emadroshandel/Street_Lighting">Source<span class="sr-only"> code of Street Lighting</span></a>
+            <span class="app-licence">GPL-3.0</span>
+          </div>
+        </div>
+      </li>
+      <li class="app-card">
+        <img class="app-shot" src="assets/img/apps/mechanical-counter-designer.webp" width="800" height="500" loading="lazy" decoding="async" alt="Mechanical Counter Designer showing a 3D exploded view of a six-digit drum counter">
+        <div class="app-body">
+          <p class="app-kicker">Mechanism design</p>
+          <h3>Mechanical Counter Designer</h3>
+          <p>Designs odometer-style drum counters, Geneva-drive counters and dial registers: sizes every gear, explains the theory step by step, and exports drawings and printable parts.</p>
+          <ul class="chips" aria-label="Outputs"><li class="chip">DXF drawings</li><li class="chip">STL parts</li><li class="chip">3D exploded view</li></ul>
+          <div class="app-foot">
+            <a class="btn btn-primary btn-sm" href="https://emadroshandel.github.io/mechanical-counter-designer/">Open app<span class="sr-only">: Mechanical Counter Designer</span></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/emadroshandel/mechanical-counter-designer">Source<span class="sr-only"> code of Mechanical Counter Designer</span></a>
+            <span class="app-licence">MIT</span>
+          </div>
+        </div>
+      </li>
+      <li class="app-card">
+        <img class="app-shot" src="assets/img/apps/nfc-spiral-antenna-generator.webp" width="800" height="500" loading="lazy" decoding="async" alt="NFC Spiral Antenna Generator showing a rounded rectangular spiral coil with its computed inductance">
+        <div class="app-body">
+          <p class="app-kicker">RF &amp; PCB</p>
+          <h3>NFC Spiral Antenna Generator</h3>
+          <p>Parametric planar NFC / RFID coil generator: draws the spiral, computes its inductance, checks copper clearance, and writes DXF plus a ready-to-place KiCad footprint.</p>
+          <ul class="chips" aria-label="Outputs"><li class="chip">13.56 MHz</li><li class="chip">DXF</li><li class="chip">KiCad footprint</li></ul>
+          <div class="app-foot">
+            <a class="btn btn-primary btn-sm" href="https://emadroshandel.github.io/nfc-spiral-antenna-generator/">Open app<span class="sr-only">: NFC Spiral Antenna Generator</span></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/emadroshandel/nfc-spiral-antenna-generator">Source<span class="sr-only"> code of NFC Spiral Antenna Generator</span></a>
+            <span class="app-licence">MIT</span>
+          </div>
+        </div>
+      </li>
+      <li class="app-card more">
+        <h3>More on GitHub</h3>
+        <p>Embedded libraries, firmware examples and hardware designs live alongside the apps.</p>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/emadroshandel?tab=repositories">All repositories</a>
+      </li>
+    </ul>
+
+    <h3 class="lib-head">Libraries, firmware and tools</h3>
+    <ul class="lib-list">
+      <li><a href="https://github.com/emadroshandel/Serial_Data_Logger">Serial Data Logger</a><span class="lib-kind">Desktop app</span>
+        <p>Connects to any serial port, shows incoming data live and saves it to formatted Excel files.</p></li>
+      <li><a href="https://github.com/emadroshandel/pfmea-dfmea-skill">PFMEA / DFMEA Skill</a><span class="lib-kind">AI skill</span>
+        <p>Runs Design and Process FMEA with the seven-step approach and writes Excel and Word reports.</p></li>
+      <li><a href="https://github.com/emadroshandel/Face-Detection-using-STM32MP157">Face Detection on STM32MP157</a><span class="lib-kind">Embedded Linux</span>
+        <p>Real-time OpenCV face detection shown on the board's LCD and streamed to a browser.</p></li>
+      <li><a href="https://github.com/emadroshandel/NTAG_I2C">NTAG I²C</a><span class="lib-kind">Arduino</span>
+        <p>Reads and writes NDEF messages on NXP NT3H NFC tags over I²C.</p></li>
+      <li><a href="https://github.com/emadroshandel/BME680andMLX90614onI2C">BME680 + MLX90614 on I²C</a><span class="lib-kind">Arduino</span>
+        <p>Library and example for reading both sensors together on one I²C bus.</p></li>
+      <li><a href="https://github.com/emadroshandel/JTAG_To_UPDI">JTAG to UPDI</a><span class="lib-kind">Hardware</span>
+        <p>Schematic and PCB of an Arduino Nano based UPDI programmer for ATtiny microcontrollers.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="journey" aria-labelledby="journey-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">02 · Journey</p>
+      <h2 id="journey-title">Career journey</h2>
+    </div>
+    <ol class="journey">
+      <li><p class="yr">2009–13</p><p class="what">B.Sc. Hons.</p><p class="where">Shiraz University</p></li>
+      <li><p class="yr">2013–16</p><p class="what">M.Sc. Hons.</p><p class="where">Isfahan University of Technology</p></li>
+      <li><p class="yr">2016–20</p><p class="what">R&amp;D Director</p><p class="where">Eram Sanat, Iran</p></li>
+      <li><p class="yr">2020–23</p><p class="what">Ph.D.</p><p class="where">Flinders University</p></li>
+      <li><p class="yr">2023–now</p><p class="what">R&amp;D Lead</p><p class="where">Infusion Innovations</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section alt" id="research" aria-labelledby="research-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">03 · Research</p>
+      <h2 id="research-title">Citation metrics</h2>
+      <p class="lede">From Google Scholar, refreshed automatically.</p>
+    </div>
+
+    <dl class="metrics">
+      <div class="metric"><dt>Citations <span class="since" id="sc-cit2"></span></dt><dd class="n" id="sc-cit">582</dd></div>
+      <div class="metric"><dt>h-index <span class="since" id="sc-h2"></span></dt><dd class="n" id="sc-h">13</dd></div>
+      <div class="metric"><dt>i10-index <span class="since" id="sc-i2"></span></dt><dd class="n" id="sc-i">13</dd></div>
+    </dl>
+
+    <figure class="chart-card">
+      <div class="chart-head">
+        <figcaption><h3 id="chart-title">Citations per year</h3></figcaption>
+        <p class="chart-readout" id="chart-readout" aria-live="polite"></p>
+      </div>
+      <div id="citation-chart" tabindex="0" role="group" aria-labelledby="chart-title" aria-describedby="chart-help"></div>
+      <p class="sr-only" id="chart-help">Bar chart. Use the left and right arrow keys to read each year. The same figures are in the table below.</p>
+      <p class="chart-note" id="chart-note"></p>
+      <details class="data-table">
+        <summary>Show the figures as a table</summary>
+        <table>
+          <caption>Citations per year (Google Scholar)</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Citations</th></tr></thead>
+          <tbody id="chart-table"></tbody>
+        </table>
+      </details>
+      <noscript><p class="chart-note">The chart needs JavaScript. The figures are on Google Scholar.</p></noscript>
+    </figure>
+
+    <p class="scholar-foot">
+      <a class="btn btn-ghost btn-sm" href="https://scholar.google.com/citations?user=d1Wqu9wAAAAJ">Full profile on Google Scholar</a>
+      <span id="sc-updated"></span>
+    </p>
+  </div>
+</section>
+
+<section class="section" id="awards" aria-labelledby="awards-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">04 · Recognition</p>
+      <h2 id="awards-title">Honours and awards</h2>
+    </div>
+    <ul class="award-list">
+      <li class="award"><span class="yr">2026</span>Star Reviewer for 2025<span class="org">IEEE Transactions on Energy Conversion</span></li>
+      <li class="award"><span class="yr">2024</span>Early Career Alumni Award<span class="org">Flinders University</span></li>
+      <li class="award"><span class="yr">2022</span>Best Paper Award<span class="org">AUPEC 2022</span></li>
+      <li class="award"><span class="yr">2022</span>Chris Marlin PG Student Publication Prize<span class="org">Flinders University</span></li>
+      <li class="award"><span class="yr">2022</span>Top-Up Scholarship<span class="org">Flinders University</span></li>
+      <li class="award"><span class="yr">2021</span>Innovation Connections Grant<span class="org">MyModular Pty Ltd</span></li>
+      <li class="award"><span class="yr">2020</span>ARC Discovery Grant Scholarship<span class="org">Australian Research Council</span></li>
+      <li class="award"><span class="yr">2009 &amp; 2013</span>Top 1%, Iran National Entrance Exam<span class="org">B.Sc. and M.Sc.</span></li>
+    </ul>
+    <p class="scholar-foot"><a class="btn btn-ghost btn-sm" href="https://sites.google.com/site/emadroshandel/honors-awards">All honours and awards</a></p>
+  </div>
+</section>
+
+<section class="section alt" id="assistant" aria-labelledby="assistant-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">05 · Ask</p>
+      <h2 id="assistant-title">Ask about my research</h2>
+      <p class="lede">An AI assistant that knows my publications, projects and career. Pick a question or type your own.</p>
+    </div>
+    <div class="chat">
+      <ul class="suggestions" aria-label="Suggested questions">
+        <li><button class="suggestion" type="button">What are your most cited papers?</button></li>
+        <li><button class="suggestion" type="button">Tell me about your motor drive research</button></li>
+        <li><button class="suggestion" type="button">What FEA tools do you use?</button></li>
+        <li><button class="suggestion" type="button">Which apps have you published?</button></li>
+        <li><button class="suggestion" type="button">Do you collaborate with industry?</button></li>
+      </ul>
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0">
+        <div class="msg ai"><span class="msg-who" aria-hidden="true">AI</span><p class="msg-text"><span class="sr-only">Assistant: </span>Hi! I can answer questions about Emad's publications, his work in power electronics, electric machines and medical devices, his open-source apps, and his career.</p></div>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <label class="sr-only" for="chat-input">Your question</label>
+        <input id="chat-input" name="q" type="text" maxlength="300" autocomplete="off" placeholder="Ask about research, publications, apps…" required>
+        <button class="btn btn-primary" id="chat-send" type="submit">Send</button>
+      </form>
+      <p class="chat-note">Answers are generated by Google Gemini from my profile and can be wrong. Your question is sent to a small server function and to Google to produce the reply; please do not include personal information.</p>
     </div>
   </div>
 </section>
 
-<script>
-const PROFILE_CONTEXT = `You are an AI assistant for Dr. Emad Roshandel's academic portfolio website. Answer questions about him based on this profile. Be concise, friendly, and professional. Keep answers under 250 words.
+</main>
 
-PROFILE:
-- PhD in Electrical Engineering, Flinders University, Adelaide, Australia (2023)
-- B.Sc. Hons from Shiraz University (2013), M.Sc. Hons from Isfahan University of Technology (2016)
-- Currently: R&D Lead at Infusion Innovations Pty Ltd (next-generation infusion pumps for medical applications)
-- Also affiliated with University of Adelaide
-- 55+ peer-reviewed journal and conference papers
-- 533 total citations, h-index 12, i10-index 13 (growing rapidly — 125 citations in 2024 alone)
-
-EXPERTISE: Power electronics, switching power supplies, electric machines, motor drives, finite element analysis (FEA), Ansys Maxwell, FEMM, power system dynamics, power system transients, RF/antenna design, medical device R&D
-
-CAREER:
-- 2016–2020: R&D Director, PEC Laboratory, Eram Sanat Mooj Gostar, Shiraz, Iran (switching power supplies, motor drives)
-- 2021–2022: Principal researcher, MyModular Pty Ltd (extra low-voltage lighting power supplies)
-- 2022–2023: Designer of high-power electric machines, Sovereign Propulsion System Pty Ltd
-- 2023–present: R&D Lead, Infusion Innovations Pty Ltd
-
-KEY PROJECTS: 1HP axial flux line-start induction motor, 100kW IPMSM design, 100kW radial flux induction motor, MFL pipe inspection device (CATIA V5), switched reluctance machine design and control, subdomain modelling of induction machines
-
-AWARDS: Early Career Alumni Award 2024 (Flinders), Star Reviewer IEEE Transactions on Energy Conversion 2026, Best Paper AUPEC 2022, Chris Marlin PG Publication Prize 2022, ARC Discovery Grant Scholarship 2020, Top 1% Iran national entrance exam (BSc and MSc)
-
-TEACHING: Lecturer, tutor, lab demonstrator for Power Electronics (ENGR7812) at Flinders University
-
-If asked something outside this profile, politely say you can only answer questions about Emad's research and career.`;
-
-let history = [];
-
-async function sendMsg(){
-  const inp = document.getElementById('ai-input');
-  const q = inp.value.trim();
-  if(!q) return;
-  inp.value = '';
-  appendMsg('user', q);
-  history.push({role:'user', content: q});
-  const typingId = appendTyping();
-  try {
-    const res = await fetch('https://bright-donut-72d55d.netlify.app/.netlify/functions/claude', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: history, system: PROFILE_CONTEXT })
-    });
-    const data = await res.json();
-    removeTyping(typingId);
-    const reply = data.reply || 'Sorry, no response received.';
-    appendMsg('ai', reply);
-    history.push({ role: 'assistant', content: reply });
-    if (history.length > 10) history = history.slice(-10);
-  } catch(e) {
-    removeTyping(typingId);
-    appendMsg('ai', 'Connection error. Please check your internet and try again.');
-  }
-}
-
-function appendMsg(role, text){
-  const box = document.getElementById('chat-box');
-  const d = document.createElement('div');
-  d.className = `msg ${role}`;
-  d.innerHTML = `<div class="msg-avatar">${role==='ai'?'E':'You'}</div><div class="msg-text"></div>`;
-  box.appendChild(d);
-  const t = d.querySelector('.msg-text');
-  if(role==='ai'){
-    let i=0;
-    const iv=setInterval(()=>{t.textContent=text.slice(0,++i);box.scrollTop=box.scrollHeight;if(i>=text.length)clearInterval(iv);},12);
-  } else {
-    t.textContent = text;
-  }
-  box.scrollTop = box.scrollHeight;
-}
-
-function appendTyping(){
-  const box = document.getElementById('chat-box');
-  const id = 'typing-'+Date.now();
-  box.innerHTML += `<div class="msg ai" id="${id}"><div class="msg-avatar">E</div><div class="msg-text"><div class="typing"><span></span><span></span><span></span></div></div></div>`;
-  box.scrollTop = box.scrollHeight;
-  return id;
-}
-
-function removeTyping(id){
-  const el = document.getElementById(id);
-  if(el) el.remove();
-}
-
-function askSuggestion(el){
-  document.getElementById('ai-input').value = el.textContent;
-  sendMsg();
-}
-
-document.getElementById('ai-input').addEventListener('keydown', e=>{if(e.key==='Enter') sendMsg();});
-
-/* ── particle canvas ── */
-(function(){
-  const c=document.getElementById('bg'),ctx=c.getContext('2d');
-  let W,H,pts=[];
-  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight||window.innerHeight;}
-  function mkPts(){pts=Array.from({length:80},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.4,a:Math.random()*.5+.15}));}
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    ctx.strokeStyle='rgba(55,138,221,0.04)';ctx.lineWidth=.5;
-    for(let x=0;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-    for(let y=0;y<H;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-    for(let i=0;i<pts.length;i++){
-      const p=pts[i];p.x+=p.vx;p.y+=p.vy;
-      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(100,184,255,${p.a})`;ctx.fill();
-      for(let j=i+1;j<pts.length;j++){
-        const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<130){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(55,138,221,${.12*(1-d/130)})`;ctx.lineWidth=.5;ctx.stroke();}
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  window.addEventListener('resize',resize);resize();mkPts();draw();
-})();
-
-/* ── typewriter ── */
-(function(){
-  const lines=['Power Electronics Engineer','Ph.D. — Flinders University','R&D Lead at Infusion Innovations','533 Citations · h-index 12','Electric Machine Designer','Medical Device Innovator'];
-  let li=0,ci=0,del=false;
-  const el=document.getElementById('tw');
-  function tick(){
-    const txt=lines[li];
-    if(!del){el.textContent=txt.slice(0,++ci);if(ci===txt.length){del=true;setTimeout(tick,2000);return;}}
-    else{el.textContent=txt.slice(0,--ci);if(ci===0){del=false;li=(li+1)%lines.length;}}
-    setTimeout(tick,del?40:70);
-  }
-  tick();
-})();
-
-/* ── scholar stats ── */
-(async function(){
-  const fb={citations:533,h_index:12,i10_index:13,citations_since:476,h_index_since:11,i10_index_since:11,yearly:{2019:28,2020:28,2021:62,2022:68,2023:88,2024:125,2025:120,2026:50}};
-  let d=fb;
-  try{const r=await fetch('scholar.json');if(r.ok){const j=await r.json();if(j&&j.citations)d=j;}}catch(e){}
-  function countUp(el,target){let n=0,step=Math.ceil(target/50);const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n;if(n>=target)clearInterval(t);},25);}
-  countUp(document.getElementById('sc-cit'),d.citations||533);
-  countUp(document.getElementById('sc-h'),d.h_index||12);
-  countUp(document.getElementById('sc-i'),d.i10_index||13);
-  document.getElementById('sc-cit2').textContent=(d.citations_since||476)+' since 2021';
-  document.getElementById('sc-h2').textContent=(d.h_index_since||11)+' since 2021';
-  document.getElementById('sc-i2').textContent=(d.i10_index_since||11)+' since 2021';
-  const yearly=d.yearly||fb.yearly;
-  const max=Math.max(...Object.values(yearly));
-  const chart=document.getElementById('sc-chart');chart.innerHTML='';
-  Object.entries(yearly).forEach(([yr,val])=>{
-    const h=Math.round((val/max)*100);
-    chart.innerHTML+=`<div class="bar-col"><div class="bar-val">${val}</div><div class="bar" style="height:${h}px" title="${yr}: ${val}"></div><div class="bar-yr">${yr}</div></div>`;
-  });
-})();
-</script>
-
-
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year">2026</span> Emad Roshandel</p>
+    <ul>
+      <li><a href="https://scholar.google.com/citations?user=d1Wqu9wAAAAJ">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/emad-roshandel-76875a187/">LinkedIn</a></li>
+      <li><a href="https://github.com/emadroshandel">GitHub</a></li>
+      <li><a href="https://sites.google.com/site/emadroshandel/home">Google Site</a></li>
+      <li><a href="https://github.com/emadroshandel/emadroshandel.github.io">Source of this page</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

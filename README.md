@@ -18,14 +18,25 @@ A fully animated, AI-powered personal academic portfolio hosted on GitHub Pages 
 
 ```
 emadroshandel.github.io/
-├── index.html                  # Main landing page
-├── profile.JPG                 # Profile photo
+├── index.html                  # Page markup (content lives here)
+├── assets/
+│   ├── css/site.css            # All styles (design tokens at the top)
+│   ├── js/main.js              # Navigation, motion toggle, typewriter, Scholar metrics, chat
+│   ├── js/hero3d.js            # three.js hero scene (3-phase, 4-pole PM machine)
+│   ├── js/chart.js             # D3 citations-per-year chart
+│   ├── vendor/                 # three.js and a D3 subset, bundled locally (no CDN)
+│   ├── fonts/                  # Inter and JetBrains Mono (self-hosted)
+│   └── img/                    # Profile photo and app thumbnails (WebP)
+├── favicon.svg, og-image.png   # Browser icon and link-preview image
+├── profile.JPG                 # Original profile photo
 ├── scholar.json                # Auto-generated Google Scholar stats
 ├── scholar.py                  # Python script to fetch Scholar data
+├── THIRD_PARTY_NOTICES.md      # Licences of the bundled libraries and fonts
 ├── netlify.toml                # Netlify build configuration
 ├── netlify/
 │   └── functions/
-│       └── claude.js           # Serverless proxy for Gemini AI API
+│       ├── claude.js           # Serverless proxy for Gemini AI API
+│       └── profile.js          # The assistant's system prompt (server side)
 └── .github/
     └── workflows/
         └── update_scholar.yml  # GitHub Action to auto-update scholar.json
@@ -58,86 +69,47 @@ GitHub Pages (index.html)
 
 ## 📄 File Details
 
-### 1. `index.html`
+### 1. `index.html` and `assets/`
 
-The main landing page. A single self-contained HTML file with embedded CSS and JavaScript. No external frameworks or build tools required.
+The landing page. No build step: `index.html` holds the content, `assets/css/site.css` the styles, and three small ES modules in `assets/js/` the behaviour. three.js and D3 are bundled in `assets/vendor/` and loaded through an import map, so the page makes no requests to other servers except the chat function.
 
-#### Sections:
-- **Hero** — animated particle network background, profile photo with spinning gradient ring, typewriter animation, stat pills, research tags, navigation buttons, social icons
-- **Career Timeline** — horizontal strip showing academic and professional milestones
-- **Honours & Awards** — card grid of all awards
-- **Google Scholar Stats** — citation metrics with animated count-up and bar chart, auto-loaded from `scholar.json`
-- **AI Research Assistant** — chat widget powered by Google Gemini via Netlify proxy
+#### Sections
+- **Hero**: name, role, stats, expertise tags, links, and a three.js model of a three-phase, four-pole permanent-magnet machine. The coils brighten with the phase currents and the rotor follows the rotating field. A "Pause motion" button stops it, and it starts paused for visitors who ask their system for reduced motion.
+- **Software**: cards for the published apps, then a list of libraries, firmware and tools.
+- **Career journey**, **Citation metrics** (D3 bar chart fed by `scholar.json`, with a table alternative), **Honours and awards**.
+- **Ask about my research**: chat widget that calls the Netlify function.
 
-#### Key CSS variables:
-```css
-:root {
-  --bg: #07091a;        /* dark navy background */
-  --bg2: #0d1128;       /* slightly lighter navy for sections */
-  --accent: #378ADD;    /* blue accent */
-  --accent2: #1D9E75;   /* green accent */
-  --muted: #7a9cc0;     /* muted text */
-  --border: rgba(55,138,221,0.18); /* subtle border */
-}
+#### Adding an app card
+1. Save a 800 × 500 px WebP screenshot in `assets/img/apps/`.
+2. In `index.html`, copy one `<li class="app-card">…</li>` block inside `<ul class="app-grid">` and change the image, kicker, title, description, chips, the two links and the licence.
+3. Add the app's URL to `sitemap.xml`, and mention the app in `netlify/functions/profile.js` so the assistant knows about it.
+
+#### Changing colours and type
+All colours, spacing and fonts are CSS variables in the `:root` block at the top of `assets/css/site.css`.
+
+#### Previewing locally
+The page uses ES modules, so open it through a local server rather than by double-clicking the file:
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000
 ```
 
-#### Particle canvas animation:
-```javascript
-// 80 floating particles with connecting lines when within 130px
-// Subtle engineering grid overlay at 60px spacing
-// Runs on requestAnimationFrame for smooth 60fps animation
-```
-
-#### Typewriter animation:
-```javascript
-const lines = [
-  'Power Electronics Engineer',
-  'Ph.D. — Flinders University',
-  'R&D Lead at Infusion Innovations',
-  '533 Citations · h-index 12',
-  'Electric Machine Designer',
-  'Medical Device Innovator'
-];
-// Types forward at 70ms/char, deletes at 40ms/char, pauses 2s at end
-```
-
-#### Scholar stats loader:
-```javascript
-// Tries to fetch scholar.json first (live data)
-// Falls back to hardcoded values if file missing or fetch fails
-// Animates numbers counting up on load
-// Renders citation-per-year bar chart dynamically
-```
-
-#### AI chat sendMsg function:
-```javascript
-async function sendMsg() {
-  // Sends message history + system prompt to Netlify absolute URL
-  // IMPORTANT: must use absolute URL, not relative path
-  // Relative path (/.netlify/functions/claude) only works when
-  // the page is hosted ON Netlify — not on GitHub Pages
-  const res = await fetch('https://bright-donut-72d55d.netlify.app/.netlify/functions/claude', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages: history, system: PROFILE_CONTEXT })
-  });
-  // Displays typing indicator while waiting
-  // Streams reply character by character (12ms/char typewriter effect)
-  // Maintains last 10 messages of history for context
-}
-```
-
-#### Profile image URL:
-```
-https://raw.githubusercontent.com/emadroshandel/emadroshandel.github.io/main/profile.JPG
-```
-> ⚠️ **Important:** Always use `raw.githubusercontent.com` for direct image URLs. The standard `github.com/blob/` URL is a viewer page, not a direct image link, and will not render in HTML.
+#### Accessibility
+Skip link, landmarks and a single heading outline; visible focus rings; text contrast of at least 4.5:1; controls of at least 24 × 24 px; keyboard-readable chart (arrow keys) with a data table; a live region for chat replies; reduced-motion support.
 
 ---
 
 ### 2. `netlify/functions/claude.js`
 
 A Netlify serverless function acting as a secure proxy between the frontend and the Google Gemini API. This prevents the API key from being exposed in client-side code.
+
+> **Since November 2026** the function is stricter than the listing below, which is kept for the history of how it was built. The file in the repository is the reference:
+> - The assistant's system prompt lives in `netlify/functions/profile.js`. The page no longer sends it, and anything a visitor sends as `system` is ignored.
+> - Only requests whose `Origin` is in `ALLOWED_ORIGINS` (the GitHub Pages site and `localhost:8000`) are answered. Add a new domain there if the site moves.
+> - Each request is limited to 12 messages and 600 characters for the newest question.
+> - The API key travels in the `x-goog-api-key` header, and Gemini's error details go to the Netlify log instead of the visitor.
+> - To change what the assistant knows, edit `profile.js` and push; Netlify redeploys the function.
 
 ```javascript
 exports.handler = async function(event) {
@@ -364,7 +336,7 @@ Powered by **Google Gemini 2.5 Flash** (free tier: 1,500 requests/day, no credit
 // In claude.js:
 generationConfig: { maxOutputTokens: 300 }  // increase for longer answers
 
-// In index.html PROFILE_CONTEXT:
+// In netlify/functions/profile.js:
 "Keep answers under 120 words."  // change to 250 for longer answers
 ```
 
