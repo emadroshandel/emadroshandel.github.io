@@ -5,3 +5,4 @@ Allow: /
 Sitemap: https://emadroshandel.github.io/sitemap.xml
 Sitemap: https://emadroshandel.github.io/Earthing_System/sitemap.xml
 Sitemap: https://emadroshandel.github.io/nfc-spiral-antenna-generator/sitemap.xml
+Sitemap: https://emadroshandel.github.io/mechanical-counter-designer/sitemap.xml
