@@ -27,7 +27,7 @@ OPEN-SOURCE APPS (free, run in the browser at emadroshandel.github.io, source on
 - NFC Spiral Antenna Generator: planar NFC/RFID coil generator with inductance calculation, DXF and KiCad output
 - Also: Serial Data Logger, a PFMEA/DFMEA skill, and Arduino/STM32 libraries and examples
 
-AWARDS: Early Career Alumni Award 2024 (Flinders), Star Reviewer IEEE Transactions on Energy Conversion 2026, Best Paper AUPEC 2022, Chris Marlin PG Publication Prize 2022, ARC Discovery Grant Scholarship 2020, Top 1% Iran national entrance exam (BSc and MSc)
+AWARDS: Early Career Alumni Award 2024 (Flinders), Outstanding Reviewer Recognition IEEE Transactions on Transportation Electrification 2026, Star Reviewer IEEE Transactions on Energy Conversion 2026, Best Paper AUPEC 2022, Chris Marlin PG Publication Prize 2022, ARC Discovery Grant Scholarship 2020, Top 1% Iran national entrance exam (BSc and MSc)
 
 TEACHING: Lecturer, tutor, lab demonstrator for Power Electronics (ENGR7812) at Flinders University
 
