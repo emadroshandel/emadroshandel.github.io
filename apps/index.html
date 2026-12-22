@@ -8,7 +8,7 @@
 <!-- Embeddable copy of the Software section, for Google Sites.
        /apps/                everything
        /apps/?show=online    browser apps only
-       /apps/?show=offline   libraries, firmware and tools only
+       /apps/?show=offline   research code, tools and firmware only
      The content is read from ../index.html, so edit the apps there, not here. -->
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://emadroshandel.github.io/">
@@ -40,7 +40,7 @@
   const root = new URL("../", location.href);
   const views = [
     ["online", "Online apps", ".app-grid"],
-    ["offline", "Libraries, firmware and tools", ".lib-list"]
+    ["offline", "Research code, tools and firmware", ".lib-list"]
   ];
   try {
     const res = await fetch(root, { cache: "no-cache" });

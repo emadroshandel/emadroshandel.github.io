@@ -75,7 +75,7 @@ The landing page. No build step: `index.html` holds the content, `assets/css/sit
 
 #### Sections
 - **Hero**: name, role, stats, expertise tags, links, and a three.js model of a three-phase, four-pole permanent-magnet machine. The coils brighten with the phase currents and the rotor follows the rotating field. A "Pause motion" button stops it, and it starts paused for visitors who ask their system for reduced motion.
-- **Software**: cards for the published apps, then a list of libraries, firmware and tools.
+- **Software**: cards for the published apps, then a list of research code, tools and firmware.
 - **Career journey**, **Citation metrics** (D3 bar chart fed by `scholar.json`, with a table alternative), **Honours and awards**.
 - **Ask about my research**: chat widget that calls the Netlify function.
 
@@ -88,7 +88,7 @@ The landing page. No build step: `index.html` holds the content, `assets/css/sit
 `apps/index.html` shows the Software section on its own, for embedding by URL. It reads its content from `index.html`, so a new app card appears there automatically.
 - `https://emadroshandel.github.io/apps/`: everything
 - `https://emadroshandel.github.io/apps/?show=online`: browser apps only
-- `https://emadroshandel.github.io/apps/?show=offline`: libraries, firmware and tools only
+- `https://emadroshandel.github.io/apps/?show=offline`: research code, tools and firmware only
 
 #### Changing colours and type
 All colours, spacing and fonts are CSS variables in the `:root` block at the top of `assets/css/site.css`.

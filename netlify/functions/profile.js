@@ -25,6 +25,8 @@ OPEN-SOURCE APPS (free, run in the browser at emadroshandel.github.io, source on
 - Street Lighting: road lighting design to EN 13201, CIE 140 and RP-8-00
 - Mechanical Counter Designer: drum, Geneva-drive and dial counters with DXF drawings and STL parts
 - NFC Spiral Antenna Generator: planar NFC/RFID coil generator with inductance calculation, DXF and KiCad output
+- Daftar: local, private voice diary and project-changelog agent for English and Farsi (runs on the user's own GPU, not in the browser)
+- Research code: Commercial Site Energy Management (Python, EICEEAI 2023 paper) and SLS-TLBO for power system stabilizer tuning (MATLAB/Simulink, ICEE 2015 paper)
 - Also: Serial Data Logger, a PFMEA/DFMEA skill, and Arduino/STM32 libraries and examples
 
 AWARDS: Early Career Alumni Award 2024 (Flinders), Outstanding Reviewer Recognition IEEE Transactions on Transportation Electrification 2026, Star Reviewer IEEE Transactions on Energy Conversion 2026, Best Paper AUPEC 2022, Chris Marlin PG Publication Prize 2022, ARC Discovery Grant Scholarship 2020, Top 1% Iran national entrance exam (BSc and MSc)
