@@ -84,6 +84,12 @@ The landing page. No build step: `index.html` holds the content, `assets/css/sit
 2. In `index.html`, copy one `<li class="app-card">…</li>` block inside `<ul class="app-grid">` and change the image, kicker, title, description, chips, the two links and the licence.
 3. Add the app's URL to `sitemap.xml`, and mention the app in `netlify/functions/profile.js` so the assistant knows about it.
 
+#### Embedding the apps in Google Sites
+`apps/index.html` shows the Software section on its own, for embedding by URL. It reads its content from `index.html`, so a new app card appears there automatically.
+- `https://emadroshandel.github.io/apps/`: everything
+- `https://emadroshandel.github.io/apps/?show=online`: browser apps only
+- `https://emadroshandel.github.io/apps/?show=offline`: libraries, firmware and tools only
+
 #### Changing colours and type
 All colours, spacing and fonts are CSS variables in the `:root` block at the top of `assets/css/site.css`.
 
